@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose & Blush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root{
+    --deep: #7A1E3D;      /* dark pink / plum */
+    --primary: #C2185B;   /* dark pink */
+    --mid: #E85C8A;       /* mid rose */
+    --light: #FBD8E4;     /* light pink */
+    --blush: #FFF3F7;     /* near-white pink bg */
+    --ink: #3A1220;       /* near-black plum text */
+    --paper: #FFFFFF;
+    --line: #F1C9D8;
+    --shadow: 0 10px 30px rgba(122,30,61,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Manrope', sans-serif;
+    background: var(--blush);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    letter-spacing: -0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  img{max-width:100%; display:block;}
+  ::selection{background: var(--light); color: var(--deep);}
+
+  /* ---------- top notice ---------- */
+  .topbar{
+    background: var(--deep); color: var(--light);
+    text-align:center; font-size:0.78rem; letter-spacing:0.08em;
+    padding:7px 10px; text-transform:uppercase;
+  }
+
+  /* ---------- header ---------- */
+  header.site{
+    position: sticky; top:0; z-index: 40;
+    background: rgba(255,243,247,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .logo{
+    font-size:1.5rem; font-weight:600; color: var(--deep);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--primary);display:inline-block;}
+  nav.cats{display:flex; gap:26px; flex-wrap:wrap;}
+  nav.cats a{font-size:0.92rem; font-weight:600; color:var(--ink); opacity:0.75; transition:opacity .2s, color .2s;}
+  nav.cats a:hover{opacity:1; color:var(--primary);}
+  .nav-actions{display:flex; align-items:center; gap:14px;}
+  .icon-btn{
+    background:none; border:none; font-size:1.15rem; color:var(--deep); position:relative; padding:4px;
+  }
+  .cart-count{
+    position:absolute; top:-4px; right:-6px; background:var(--primary); color:#fff;
+    font-size:0.65rem; font-weight:700; border-radius:50%; width:17px; height:17px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .search-box{
+    display:flex; align-items:center; background:#fff; border:1px solid var(--line);
+    border-radius:999px; padding:6px 14px; gap:8px; min-width:0;
+  }
+  .search-box input{border:none; outline:none; font-size:0.85rem; width:130px; background:transparent; color:var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background: linear-gradient(135deg, var(--light) 0%, var(--blush) 55%, #fff 100%);
+    padding: 80px 24px 90px;
+  }
+  .hero-inner{max-width:1180px; margin:0 auto; display:grid; grid-template-columns: 1.1fr 0.9fr; gap:40px; align-items:center;}
+  .hero-eyebrow{
+    display:inline-block; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--primary); background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; margin-bottom:20px;
+  }
+  .hero h1{font-size: clamp(2.4rem, 5vw, 4.2rem); line-height:1.03; font-weight:500; color:var(--deep);}
+  .hero h1 em{font-style:italic; color:var(--primary);}
+  .hero p.sub{margin-top:20px; font-size:1.08rem; max-width:460px; opacity:0.85; line-height:1.6;}
+  .hero-ctas{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:999px;
+    font-weight:700; font-size:0.92rem; border:2px solid transparent; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--primary); color:#fff; box-shadow: var(--shadow);}
+  .btn-primary:hover{background:var(--deep);}
+  .btn-outline{border-color: var(--deep); color:var(--deep); background:transparent;}
+  .btn-outline:hover{background:var(--deep); color:#fff;}
+  .hero-visual{
+    position:relative; aspect-ratio: 4/5; border-radius:28px; overflow:hidden;
+    box-shadow: var(--shadow); background:var(--mid);
+  }
+  .hero-visual img{width:100%; height:100%; object-fit:cover;}
+  .hero-ribbon{
+    position:absolute; top:26px; left:-38px; background:var(--deep); color:#fff; padding:8px 50px;
+    transform: rotate(-45deg); font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  /* ---------- category strip ---------- */
+  .cat-strip{max-width:1180px; margin:0 auto; padding: 50px 24px 10px;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:26px; flex-wrap:wrap; gap:10px;}
+  .section-head h2{font-size:1.9rem; font-weight:500; color:var(--deep);}
+  .section-head .num{font-size:0.85rem; opacity:0.55; font-weight:600;}
+  .cat-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:16px;}
+  .cat-card{
+    position:relative; border-radius:18px; overflow:hidden; aspect-ratio:1/1; cursor:pointer;
+    box-shadow: 0 4px 14px rgba(122,30,61,0.08); transition: transform .2s;
+  }
+  .cat-card:hover{transform: translateY(-4px);}
+  .cat-card img{width:100%; height:100%; object-fit:cover;}
+  .cat-card .overlay{
+    position:absolute; inset:0; background:linear-gradient(0deg, rgba(58,18,32,0.72), rgba(58,18,32,0) 55%);
+    display:flex; align-items:flex-end; padding:14px; color:#fff; font-weight:700; font-size:0.95rem;
+  }
+  .cat-card.active{outline:3px solid var(--primary); outline-offset:2px;}
+
+  /* ---------- products ---------- */
+  .products-wrap{max-width:1180px; margin:0 auto; padding: 60px 24px 30px;}
+  .filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;}
+  .chip{
+    padding:8px 18px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:0.85rem; font-weight:600;
+    color:var(--ink); opacity:0.75;
+  }
+  .chip.active{background:var(--primary); color:#fff; border-color:var(--primary); opacity:1;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:24px;}
+  .p-card{
+    background:#fff; border-radius:18px; overflow:hidden; box-shadow: 0 3px 12px rgba(122,30,61,0.07);
+    transition: box-shadow .2s, transform .2s; display:flex; flex-direction:column;
+  }
+  .p-card:hover{box-shadow: var(--shadow); transform: translateY(-3px);}
+  .p-img{aspect-ratio:3/4; background:var(--light); position:relative; overflow:hidden; cursor:pointer;}
+  .p-img img{width:100%; height:100%; object-fit:cover; transition: transform .35s;}
+  .p-card:hover .p-img img{transform:scale(1.05);}
+  .p-badge{
+    position:absolute; top:10px; left:10px; background:var(--deep); color:#fff; font-size:0.68rem; font-weight:700;
+    padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .p-body{padding:16px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .p-cat{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary); font-weight:700;}
+  .p-name{font-weight:700; font-size:0.98rem; line-height:1.3;}
+  .p-price{margin-top:auto; padding-top:10px; display:flex; align-items:center; justify-content:space-between;}
+  .p-price .amt{font-family:'Fraunces',serif; font-size:1.2rem; color:var(--deep); font-weight:600;}
+  .add-btn{
+    background:var(--light); color:var(--deep); border:none; width:38px; height:38px; border-radius:50%;
+    font-size:1.2rem; font-weight:700; transition: background .2s, color .2s;
+  }
+  .add-btn:hover{background:var(--primary); color:#fff;}
+  .empty-note{text-align:center; padding:60px 20px; opacity:0.6; font-style:italic;}
+
+  /* ---------- footer ---------- */
+  footer.site{
+    margin-top:80px; background: var(--deep); color: var(--light); padding:56px 24px 26px;
+  }
+  .footer-inner{max-width:1180px; margin:0 auto; display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap:40px;}
+  footer.site h3{font-size:1.3rem; margin-bottom:12px; color:#fff;}
+  footer.site p{opacity:0.85; line-height:1.7; font-size:0.9rem;}
+  footer.site .col h4{font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px; opacity:0.7;}
+  footer.site .col div{font-size:0.9rem; opacity:0.9; margin-bottom:8px;}
+  .foot-bottom{
+    max-width:1180px; margin:36px auto 0; padding-top:20px; border-top:1px solid rgba(255,255,255,0.15);
+    display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; opacity:0.6; flex-wrap:wrap; gap:10px;
+  }
+  .admin-link{opacity:0.5; font-size:0.75rem; background:none; border:none; color:var(--light);}
+  .admin-link:hover{opacity:1; text-decoration:underline;}
+
+  /* ---------- drawer / modal shared ---------- */
+  .overlay-bg{
+    position:fixed; inset:0; background:rgba(58,18,32,0.45); z-index:100; display:none; align-items:stretch; justify-content:flex-end;
+  }
+  .overlay-bg.open{display:flex;}
+  .drawer{
+    background:#fff; width:min(420px, 92vw); height:100%; padding:26px; overflow-y:auto;
+    box-shadow:-10px 0 30px rgba(0,0,0,0.15); display:flex; flex-direction:column;
+  }
+  .drawer-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;}
+  .drawer-head h3{font-size:1.4rem; color:var(--deep);}
+  .close-x{background:none; border:none; font-size:1.4rem; color:var(--ink); opacity:0.6;}
+  .cart-item{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--blush); align-items:center;}
+  .cart-item img{width:64px; height:78px; object-fit:cover; border-radius:10px; background:var(--light);}
+  .cart-item .ci-info{flex:1;}
+  .cart-item .ci-name{font-weight:700; font-size:0.9rem;}
+  .cart-item .ci-cat{font-size:0.72rem; opacity:0.6;}
+  .qty-ctrl{display:flex; align-items:center; gap:8px; margin-top:6px;}
+  .qty-ctrl button{width:24px; height:24px; border-radius:50%; border:1px solid var(--line); background:#fff; font-weight:700;}
+  .cart-total{margin-top:auto; padding-top:20px; border-top:2px solid var(--ink);}
+  .cart-total .row{display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.95rem;}
+  .cart-total .grand{font-weight:800; font-size:1.15rem; color:var(--deep);}
+
+  /* product quick view modal */
+  .modal-bg{
+    position:fixed; inset:0; background:rgba(58,18,32,0.5); z-index:110; display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-bg.open{display:flex;}
+  .modal{
+    background:#fff; border-radius:20px; max-width:760px; width:100%; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; max-height:90vh;
+  }
+  @media(max-width:640px){.modal{grid-template-columns:1fr; overflow-y:auto;}}
+  .modal-img{background:var(--light); aspect-ratio:3/4;}
+  .modal-img img{width:100%; height:100%; object-fit:cover;}
+  .modal-info{padding:30px; position:relative; overflow-y:auto;}
+  .modal-info h2{font-size:1.6rem; color:var(--deep); margin-bottom:8px;}
+  .modal-info .m-price{font-size:1.4rem; color:var(--primary); font-weight:700; font-family:'Fraunces',serif; margin-bottom:16px;}
+  .modal-info p.desc{opacity:0.8; line-height:1.7; margin-bottom:20px; font-size:0.92rem;}
+  .stock-note{font-size:0.82rem; margin-bottom:18px; font-weight:600;}
+  .stock-note.low{color:#B45309;}
+  .stock-note.out{color:#B91C1C;}
+  .stock-note.ok{color:#15803D;}
+
+  /* toast */
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform: translateX(-50%) translateY(20px); background:var(--deep); color:#fff;
+    padding:14px 26px; border-radius:999px; font-size:0.9rem; font-weight:600; box-shadow: var(--shadow); z-index:200;
+    opacity:0; pointer-events:none; transition: all .25s;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto;}
+
+  /* ---------- admin ---------- */
+  #admin-view{display:none;}
+  #admin-view.open{display:block;}
+  #storefront.hidden{display:none;}
+  .admin-shell{min-height:100vh; background:#FAF4F7; display:grid; grid-template-columns:250px 1fr;}
+  .admin-side{background:var(--deep); color:#fff; padding:26px 18px; display:flex; flex-direction:column; gap:6px;}
+  .admin-side .brand{font-family:'Fraunces',serif; font-size:1.2rem; margin-bottom:22px; padding:0 10px;}
+  .admin-side button{
+    text-align:left; background:none; border:none; color:var(--light); padding:12px 14px; border-radius:10px; font-size:0.92rem; font-weight:600;
+  }
+  .admin-side button.active, .admin-side button:hover{background:rgba(255,255,255,0.12); color:#fff;}
+  .admin-side .exit{margin-top:auto; opacity:0.7;}
+  .admin-main{padding:32px 40px; overflow-y:auto;}
+  .admin-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;}
+  .admin-topbar h1{font-size:1.7rem; color:var(--deep);}
+  .stat-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:32px;}
+  .stat-card{background:#fff; border-radius:16px; padding:20px; box-shadow:0 3px 10px rgba(122,30,61,0.06);}
+  .stat-card .n{font-size:1.9rem; font-weight:800; color:var(--deep); font-family:'Fraunces',serif;}
+  .stat-card .l{font-size:0.8rem; opacity:0.6; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;}
+  .admin-panel{background:#fff; border-radius:18px; padding:26px; box-shadow:0 3px 10px rgba(122,30,61,0.06); margin-bottom:24px;}
+  .admin-panel h2{font-size:1.15rem; color:var(--deep); margin-bottom:18px;}
+  .form-grid{display:grid; grid-template-columns: 1fr 1fr; gap:16px;}
+  .form-grid.full, .field.full{grid-column: 1/-1;}
+  .field label{display:block; font-size:0.8rem; font-weight:700; margin-bottom:6px; opacity:0.75;}
+  .field input, .field textarea, .field select{
+    width:100%; padding:11px 13px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:0.9rem; background:#fff;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{outline:none; border-color:var(--primary);}
+  .field textarea{resize:vertical; min-height:70px;}
+  .color-swatch{display:flex; align-items:center; gap:10px;}
+  .color-swatch input[type=color]{width:44px; height:38px; padding:2px; border-radius:8px;}
+  table.admin-table{width:100%; border-collapse:collapse; font-size:0.88rem;}
+  table.admin-table th{text-align:left; padding:10px 12px; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.55; border-bottom:2px solid var(--blush);}
+  table.admin-table td{padding:10px 12px; border-bottom:1px solid var(--blush); vertical-align:middle;}
+  table.admin-table img{width:42px; height:52px; object-fit:cover; border-radius:6px;}
+  .row-actions{display:flex; gap:8px;}
+  .mini-btn{padding:7px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; border:1px solid var(--line); background:#fff;}
+  .mini-btn.danger{color:#B91C1C; border-color:#F3C6C6;}
+  .mini-btn.primary{background:var(--primary); color:#fff; border-color:var(--primary);}
+  .save-bar{display:flex; justify-content:flex-end; margin-top:16px;}
+  .login-shell{min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--light),var(--blush));}
+  .login-card{background:#fff; padding:40px; border-radius:20px; box-shadow:var(--shadow); width:min(360px,90vw); text-align:center;}
+  .login-card h2{color:var(--deep); margin-bottom:6px;}
+  .login-card p{opacity:0.6; font-size:0.85rem; margin-bottom:22px;}
+  .login-card input{width:100%; padding:12px; border:1.5px solid var(--line); border-radius:10px; margin-bottom:14px; font-size:0.9rem;}
+  .login-error{color:#B91C1C; font-size:0.82rem; margin-bottom:10px; display:none;}
+  .cat-manage-item{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--blush);}
+  .cat-manage-item img{width:44px; height:44px; border-radius:10px; object-fit:cover;}
+  .cat-manage-item .grow{flex:1;}
+  @media(max-width:900px){
+    .hero-inner{grid-template-columns:1fr;} .hero-visual{order:-1;}
+    .footer-inner{grid-template-columns:1fr;}
+    .admin-shell{grid-template-columns:1fr;}
+    .admin-side{flex-direction:row; overflow-x:auto; padding:14px;}
+    .admin-side .brand{display:none;} .admin-side .exit{margin-top:0;}
+    .form-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ STOREFRONT ============ -->
+<div id="storefront">
+  <div class="topbar" id="topbar-text">නොමිලේ delivery Colombo දිස්ත්‍රික්කයට | Rs. 5000ට වැඩි order සඳහා</div>
+
+  <header class="site">
+    <div class="nav-wrap">
+      <div class="logo"><span class="dot"></span><span id="nav-logo">Rose &amp; Blush</span></div>
+      <nav class="cats" id="nav-cats"></nav>
+      <div class="nav-actions">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="search-input" placeholder="සොයන්න...">
+        </div>
+        <button class="icon-btn" onclick="openCart()">🛍️<span class="cart-count" id="cart-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-eyebrow" id="hero-eyebrow">New Season · 2026</span>
+        <h1 id="hero-title">ඔබේ <em>Style</em> එක, <br>අපේ Craft එක</h1>
+        <p class="sub" id="hero-sub">සිහින් finishing, පලවෙනි fabric quality සහ දිනපතා ඇඳගන්න පුළුවන් elegance එක එකට ගෙනාපු අලුත්ම collection එක.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Collection එක බලන්න</button>
+          <button class="btn btn-outline" onclick="document.getElementById('cat-strip').scrollIntoView({behavior:'smooth'})">Categories</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-ribbon">Handpicked</div>
+        <img id="hero-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80" alt="Hero">
+      </div>
+    </div>
+  </section>
+
+  <section class="cat-strip" id="cat-strip">
+    <div class="section-head"><h2>Categories</h2><span class="num" id="cat-count-label"></span></div>
+    <div class="cat-grid" id="cat-grid"></div>
+  </section>
+
+  <section class="products-wrap" id="products">
+    <div class="section-head"><h2>Collection</h2><span class="num" id="prod-count-label"></span></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="product-grid"></div>
+  </section>
+
+  <footer class="site">
+    <div class="footer-inner">
+      <div>
+        <h3 id="foot-brand">Rose &amp; Blush</h3>
+        <p id="foot-about">අත් වැඩකින් සකසන ලද, කාන්තා හා පිරිමි ඇඳුම් සමූහයක් - ඔබේ දෛනික style එකට ආලෝකයක්.</p>
+      </div>
+      <div class="col">
+        <h4>Contact</h4>
+        <div id="foot-phone">📞 077 123 4567</div>
+        <div id="foot-email">✉️ hello@roseblush.lk</div>
+        <div id="foot-addr">📍 Colombo, Sri Lanka</div>
+      </div>
+      <div class="col">
+        <h4>Categories</h4>
+        <div id="foot-cats"></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="foot-copy">© 2026 Rose &amp; Blush. සියලු හිමිකම් ඇවිරිණි.</span>
+      <button class="admin-link" onclick="showAdminLogin()">Admin</button>
+    </div>
+  </footer>
+</div>
+
+<!-- cart drawer -->
+<div class="overlay-bg" id="cart-overlay" onclick="if(event.target===this)closeCart()">
+  <div class="drawer">
+    <div class="drawer-head"><h3>ඔබේ Cart</h3><button class="close-x" onclick="closeCart()">✕</button></div>
+    <div id="cart-items"></div>
+    <div class="cart-total" id="cart-total-block" style="display:none">
+      <div class="row"><span>Subtotal</span><span id="cart-subtotal">Rs. 0</span></div>
+      <div class="row grand"><span>Total</span><span id="cart-grand">Rs. 0</span></div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:14px;" onclick="checkout()">Checkout කරන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- product quick view -->
+<div class="modal-bg" id="product-modal" onclick="if(event.target===this)closeProductModal()">
+  <div class="modal">
+    <div class="modal-img"><img id="modal-img" src="" alt=""></div>
+    <div class="modal-info">
+      <button class="close-x" style="position:absolute; top:16px; right:16px;" onclick="closeProductModal()">✕</button>
+      <div class="p-cat" id="modal-cat"></div>
+      <h2 id="modal-name"></h2>
+      <div class="m-price" id="modal-price"></div>
+      <p class="desc" id="modal-desc"></p>
+      <div class="stock-note" id="modal-stock"></div>
+      <button class="btn btn-primary" id="modal-add-btn" style="width:100%; justify-content:center;">Cart එකට දාන්න</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ ADMIN LOGIN ============ -->
+<div id="admin-login" style="display:none;">
+  <div class="login-shell">
+    <div class="login-card">
+      <h2>Admin Login</h2>
+      <p>ඔබේ store එක manage කරන්න Google account එකෙන් sign in වෙන්න</p>
+      <div class="login-error" id="login-error">Sign in වුනේ නෑ. ආයෙත් try කරන්න.</div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center; gap:10px;" onclick="signInWithGoogle()">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#fff" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.85 2.09-1.8 2.73v2.27h2.92c1.7-1.57 2.68-3.88 2.68-6.64z"/><path fill="#fff" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.27c-.8.54-1.84.86-3.04.86-2.33 0-4.31-1.58-5.02-3.7H1v2.34C2.48 15.98 5.5 18 9 18z"/><path fill="#fff" d="M3.98 10.71c-.18-.54-.28-1.11-.28-1.71s.1-1.17.28-1.71V4.95H1C.36 6.24 0 7.58 0 9s.36 2.76 1 4.05l2.98-2.34z"/><path fill="#fff" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.59-2.59C13.46.89 11.43 0 9 0 5.5 0 2.48 2.02 1 4.95l2.98 2.34C4.69 5.16 6.67 3.58 9 3.58z"/></svg>
+        Sign in with Google
+      </button>
+      <div id="admin-loading" style="display:none; margin-top:14px; font-size:0.85rem; opacity:0.6;">Loading...</div>
+      <button class="btn btn-outline" style="width:100%; justify-content:center; margin-top:10px;" onclick="exitAdmin()">Store එකට ආපහු යන්න</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div id="admin-view">
+  <div class="admin-shell">
+    <div class="admin-side">
+      <div class="brand">🌸 Admin</div>
+      <button class="admin-tab active" data-tab="overview">📊 Overview</button>
+      <button class="admin-tab" data-tab="settings">⚙️ Site Settings</button>
+      <button class="admin-tab" data-tab="hero">🖼️ Hero Banner</button>
+      <button class="admin-tab" data-tab="categories">🗂️ Categories</button>
+      <button class="admin-tab" data-tab="products">👗 Products</button>
+      <button class="exit" onclick="exitAdmin()">↩ Store එකට යන්න</button>
+    </div>
+    <div class="admin-main">
+
+      <div class="admin-topbar"><h1 id="admin-title">Overview</h1></div>
+
+      <!-- OVERVIEW -->
+      <div class="admin-panel-group" data-panel="overview">
+        <div class="stat-cards">
+          <div class="stat-card"><div class="n" id="stat-products">0</div><div class="l">Products</div></div>
+          <div class="stat-card"><div class="n" id="stat-cats">0</div><div class="l">Categories</div></div>
+          <div class="stat-card"><div class="n" id="stat-stock">0</div><div class="l">Total Stock</div></div>
+          <div class="stat-card"><div class="n" id="stat-lowstock">0</div><div class="l">Low Stock (&lt;5)</div></div>
+        </div>
+        <div class="admin-panel">
+          <h2>ආයුබෝවන් 👋</h2>
+          <p style="opacity:0.75; line-height:1.7; font-size:0.92rem;">මෙතනින් ඔබට ඔබේ site එකේ සියලුම දේවල් control කරන්න පුළුවන් - site නම සහ colors, hero banner එක, categories, සහ products. ඔබ save කරන හැම වෙනසක්ම ඔබේ customer ලාට ක්ෂණිකව පේනවා.</p>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="admin-panel-group" data-panel="settings" style="display:none">
+        <div class="admin-panel">
+          <h2>Site Identity</h2>
+          <div class="form-grid">
+            <div class="field"><label>Site නම</label><input id="set-sitename"></div>
+            <div class="field"><label>Top notice bar text</label><input id="set-topbar"></div>
+            <div class="field full"><label>Footer About Text</label><textarea id="set-about"></textarea></div>
+          </div>
+        </div>
+        <div class="admin-panel">
+          <h2>Colors</h2>
+          <div class="form-grid">
+            <div class="field"><label>Primary (dark pink)</label><div class="color-swatch"><input type="color" id="set-color-primary"><span id="set-color-primary-val"></span></div></div>
+            <div class="field"><label>Deep (headers/footer)</label><div class="color-swatch"><input type="color" id="set-color-deep"><span id="set-color-deep-val"></span></div></div>
+            <div class="field"><label>Light (accents/bg)</label><div class="color-swatch"><input type="color" id="set-color-light"><span id="set-color-light-val"></span></div></div>
+          </div>
+        </div>
+        <div class="admin-panel">
+          <h2>Contact Info</h2>
+          <div class="form-grid">
+            <div class="field"><label>Phone</label><input id="set-phone"></div>
+            <div class="field"><label>Email</label><input id="set-email"></div>
+            <div class="field"><label>Address</label><input id="set-addr"></div>
+            <div class="field"><label>Copyright Text</label><input id="set-copy"></div>
+          </div>
+        </div>
+        <div class="save-bar"><button class="mini-btn primary" onclick="saveSettings()">Settings Save කරන්න</button></div>
+      </div>
+
+      <!-- HERO -->
+      <div class="admin-panel-group" data-panel="hero" style="display:none">
+        <div class="admin-panel">
+          <h2>Hero Banner</h2>
+          <div class="form-grid">
+            <div class="field"><label>Eyebrow (කුඩා tag එක)</label><input id="hero-eyebrow-in"></div>
+            <div class="field"><label>Image URL</label><input id="hero-img-in"></div>
+            <div class="field full"><label>Headline (HTML වශයෙන් &lt;em&gt; යොදාගන්න පුළුවන් pink highlight එකට)</label><textarea id="hero-title-in"></textarea></div>
+            <div class="field full"><label>Sub-text</label><textarea id="hero-sub-in"></textarea></div>
+          </div>
+        </div>
+        <div class="save-bar"><button class="mini-btn primary" onclick="saveHero()">Hero Save කරන්න</button></div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="admin-panel-group" data-panel="categories" style="display:none">
+        <div class="admin-panel">
+          <h2>අලුත් Category එකක් එකතු කරන්න</h2>
+          <div class="form-grid">
+            <div class="field"><label>නම</label><input id="newcat-name"></div>
+            <div class="field"><label>Image URL</label><input id="newcat-img"></div>
+          </div>
+          <div class="save-bar"><button class="mini-btn primary" onclick="addCategory()">+ Category එකතු කරන්න</button></div>
+        </div>
+        <div class="admin-panel">
+          <h2>දැනට තියෙන Categories</h2>
+          <div id="cat-manage-list"></div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="admin-panel-group" data-panel="products" style="display:none">
+        <div class="admin-panel">
+          <h2 id="product-form-title">අලුත් Product එකක් එකතු කරන්න</h2>
+          <input type="hidden" id="prod-edit-id">
+          <div class="form-grid">
+            <div class="field"><label>නම</label><input id="prod-name"></div>
+            <div class="field"><label>Category</label><select id="prod-cat"></select></div>
+            <div class="field"><label>මිල (Rs.)</label><input id="prod-price" type="number"></div>
+            <div class="field"><label>Stock ප්‍රමාණය</label><input id="prod-stock" type="number"></div>
+            <div class="field full"><label>Image URL</label><input id="prod-img"></div>
+            <div class="field full"><label>විස්තරය</label><textarea id="prod-desc"></textarea></div>
+          </div>
+          <div class="save-bar">
+            <button class="mini-btn" id="prod-cancel-edit" style="display:none; margin-right:8px;" onclick="cancelProductEdit()">Cancel</button>
+            <button class="mini-btn primary" onclick="saveProduct()" id="prod-save-btn">+ Product එකතු කරන්න</button>
+          </div>
+        </div>
+        <div class="admin-panel">
+          <h2>සියලුම Products (<span id="prod-total-count">0</span>)</h2>
+          <table class="admin-table">
+            <thead><tr><th></th><th>නම</th><th>Category</th><th>මිල</th><th>Stock</th><th></th></tr></thead>
+            <tbody id="prod-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   STATE + STORAGE
+   ============================================================ */
+/* ---- Google Drive config ---- */
+const GOOGLE_CLIENT_ID = '671591615520-g4qs1h7fhdgcp6or6n02pc3gc5apl7a0.apps.googleusercontent.com';
+const GOOGLE_API_KEY = 'AIzaSyBhkNPmVcegMqbkgANkK7p13xAvqnQRmTE';
+const DRIVE_FILE_ID = '1tB9E_8ppWcHKpKIpm3h43eP33o-ZalQy';
+const DRIVE_READ_URL = `https://www.googleapis.com/drive/v3/files/${DRIVE_FILE_ID}?alt=media&key=${GOOGLE_API_KEY}`;
+const DRIVE_WRITE_URL = `https://www.googleapis.com/upload/drive/v3/files/${DRIVE_FILE_ID}?uploadType=media`;
+
+let accessToken = null;
+let tokenClient = null;
+
+const DEFAULT_DATA = {
+  settings: {
+    siteName: 'Rose & Blush',
+    topbar: 'නොමිලේ delivery Colombo දිස්ත්‍රික්කයට | Rs. 5000ට වැඩි order සඳහා',
+    about: 'අත් වැඩකින් සකසන ලද, කාන්තා හා පිරිමි ඇඳුම් සමූහයක් - ඔබේ දෛනික style එකට ආලෝකයක්.',
+    colorPrimary: '#C2185B',
+    colorDeep: '#7A1E3D',
+    colorLight: '#FBD8E4',
+    phone: '077 123 4567',
+    email: 'hello@roseblush.lk',
+    address: 'Colombo, Sri Lanka',
+    copyright: '© 2026 Rose & Blush. සියලු හිමිකම් ඇවිරිණි.'
+  },
+  hero: {
+    eyebrow: 'New Season · 2026',
+    title: 'ඔබේ <em>Style</em> එක, <br>අපේ Craft එක',
+    sub: 'සිහින් finishing, පලවෙනි fabric quality සහ දිනපතා ඇඳගන්න පුළුවන් elegance එක එකට ගෙනාපු අලුත්ම collection එක.',
+    img: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80'
+  },
+  categories: [
+    {id:'c1', name:'Dresses', img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80'},
+    {id:'c2', name:'Sarees', img:'https://images.unsplash.com/photo-1610189844777-e5b6ec0e5e12?w=400&q=80'},
+    {id:'c3', name:'Tops', img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80'},
+    {id:'c4', name:"Men's Wear", img:'https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=400&q=80'},
+    {id:'c5', name:'Kids', img:'https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=400&q=80'},
+    {id:'c6', name:'Accessories', img:'https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=400&q=80'}
+  ],
+  products: [
+    {id:'p1', name:'Blush Wrap Dress', category:'Dresses', price:6500, stock:12, img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80', desc:'සියුම් chiffon fabric එකකින් සකසන ලද, කුඩා occasions වලට සුදුසු wrap dress එකක්.'},
+    {id:'p2', name:'Rose Silk Saree', category:'Sarees', price:12500, stock:6, img:'https://images.unsplash.com/photo-1610189844777-e5b6ec0e5e12?w=500&q=80', desc:'Pure silk මිශ්‍රිත, hand-woven border එකක් සහිත classic saree එකක්.'},
+    {id:'p3', name:'Pink Satin Blouse', category:'Tops', price:3200, stock:20, img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80', desc:'Office සහ evening යන දෙකටම ගැලපෙන satin blouse එකක්.'},
+    {id:'p4', name:'Classic Linen Shirt', category:"Men's Wear", price:4200, stock:15, img:'https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=500&q=80', desc:'Breathable linen fabric එකකින්, casual look එකකට සුදුසුයි.'},
+    {id:'p5', name:'Little Bloom Frock', category:'Kids', price:2800, stock:3, img:'https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&q=80', desc:'Soft cotton frock එකක් - daily wear සහ birthday parties වලට.'},
+    {id:'p6', name:'Pearl Drop Earrings', category:'Accessories', price:1500, stock:0, img:'https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=500&q=80', desc:'ඕනෑම outfit එකකට ගැලපෙන elegant pearl earrings.'},
+    {id:'p7', name:'Rosewater Midi Dress', category:'Dresses', price:7200, stock:9, img:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80', desc:'Floral print midi dress එකක් - summer evenings වලට ideal.'},
+    {id:'p8', name:'Kandyan Style Saree', category:'Sarees', price:15800, stock:4, img:'https://images.unsplash.com/photo-1610190875926-32d68a72d5fd?w=500&q=80', desc:'Traditional Kandyan style එකට hand embroidery සහිතව.'}
+  ]
+};
+
+let DATA = null;
+let cart = [];
+let activeCategory = 'all';
+let searchTerm = '';
+let isAdminLoggedIn = false;
+
+function uid(prefix){ return prefix + Date.now().toString(36) + Math.floor(Math.random()*1000); }
+
+async function loadData(){
+  try{
+    const res = await fetch(DRIVE_READ_URL);
+    if(!res.ok) throw new Error('Drive fetch failed: ' + res.status);
+    const text = await res.text();
+    const parsed = text && text.trim() ? JSON.parse(text) : {};
+    if(parsed && parsed.products){
+      DATA = parsed;
+    } else {
+      // file exists but is empty/blank ({}) - use defaults for display only
+      DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+  }catch(e){
+    console.error('Could not load from Drive, using defaults', e);
+    DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+}
+
+async function persist(){
+  if(!accessToken){
+    showToast('Save කරන්න Google account එකෙන් login වෙන්න ඕනි');
+    return;
+  }
+  try{
+    const res = await fetch(DRIVE_WRITE_URL, {
+      method: 'PATCH',
+      headers: {
+        'Authorization': 'Bearer ' + accessToken,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(DATA)
+    });
+    if(!res.ok){
+      const errBody = await res.text();
+      console.error('Drive save failed', res.status, errBody);
+      if(res.status === 401 || res.status === 403){
+        showToast('Save කරන්න permission නෑ - store හදපු Google account එකෙන්ම login වෙන්න');
+      } else {
+        showToast('Save වුනේ නෑ - ආයෙත් try කරන්න');
+      }
+    }
+  }catch(e){
+    console.error('Storage save failed', e);
+    showToast('Save වුනේ නෑ - network issue එකක් ඇති');
+  }
+}
+
+/* ============================================================
+   RENDER: STOREFRONT
+   ============================================================ */
+function applyTheme(){
+  const r = document.documentElement.style;
+  r.setProperty('--primary', DATA.settings.colorPrimary);
+  r.setProperty('--deep', DATA.settings.colorDeep);
+  r.setProperty('--light', DATA.settings.colorLight);
+}
+
+function renderStorefront(){
+  applyTheme();
+  document.getElementById('topbar-text').textContent = DATA.settings.topbar;
+  document.getElementById('nav-logo').textContent = DATA.settings.siteName;
+  document.getElementById('foot-brand').textContent = DATA.settings.siteName;
+  document.getElementById('foot-about').textContent = DATA.settings.about;
+  document.getElementById('foot-phone').textContent = '📞 ' + DATA.settings.phone;
+  document.getElementById('foot-email').textContent = '✉️ ' + DATA.settings.email;
+  document.getElementById('foot-addr').textContent = '📍 ' + DATA.settings.address;
+  document.getElementById('foot-copy').textContent = DATA.settings.copyright;
+  document.title = DATA.settings.siteName;
+
+  document.getElementById('hero-eyebrow').textContent = DATA.hero.eyebrow;
+  document.getElementById('hero-title').innerHTML = DATA.hero.title;
+  document.getElementById('hero-sub').textContent = DATA.hero.sub;
+  document.getElementById('hero-img').src = DATA.hero.img;
+
+  // nav cats (top 5)
+  const navCats = document.getElementById('nav-cats');
+  navCats.innerHTML = DATA.categories.slice(0,5).map(c=>`<a href="#" onclick="filterByCategory('${c.name}');return false;">${c.name}</a>`).join('');
+
+  // category grid
+  document.getElementById('cat-count-label').textContent = DATA.categories.length + ' categories';
+  document.getElementById('cat-grid').innerHTML = DATA.categories.map(c=>`
+    <div class="cat-card ${activeCategory===c.name?'active':''}" onclick="filterByCategory('${c.name}')">
+      <img src="${c.img}" alt="${c.name}">
+      <div class="overlay">${c.name}</div>
+    </div>
+  `).join('');
+
+  // filters
+  const filters = document.getElementById('filters');
+  const allNames = ['all', ...DATA.categories.map(c=>c.name)];
+  filters.innerHTML = allNames.map(name=>`
+    <button class="chip ${activeCategory===name?'active':''}" onclick="filterByCategory('${name}')">${name==='all'?'සියල්ල':name}</button>
+  `).join('');
+
+  // footer cats
+  document.getElementById('foot-cats').innerHTML = DATA.categories.slice(0,6).map(c=>`<div>${c.name}</div>`).join('');
+
+  renderProducts();
+  renderCart();
+}
+
+function filterByCategory(name){
+  activeCategory = name;
+  renderStorefront();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function renderProducts(){
+  let list = DATA.products.filter(p=>{
+    const matchCat = activeCategory==='all' || p.category===activeCategory;
+    const matchSearch = !searchTerm || p.name.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchCat && matchSearch;
+  });
+  document.getElementById('prod-count-label').textContent = list.length + ' items';
+  const grid = document.getElementById('product-grid');
+  if(list.length===0){
+    grid.innerHTML = '<div class="empty-note" style="grid-column:1/-1;">මෙම category එකේ products නෑ.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(p=>{
+    const badge = p.stock===0 ? '<div class="p-badge" style="background:#B91C1C;">SOLD OUT</div>' : (p.stock<5?'<div class="p-badge">Low Stock</div>':'');
+    return `
+    <div class="p-card">
+      <div class="p-img" onclick="openProductModal('${p.id}')">
+        ${badge}
+        <img src="${p.img}" alt="${p.name}">
+      </div>
+      <div class="p-body">
+        <div class="p-cat">${p.category}</div>
+        <div class="p-name">${p.name}</div>
+        <div class="p-price">
+          <span class="amt">Rs. ${p.price.toLocaleString()}</span>
+          <button class="add-btn" ${p.stock===0?'disabled style="opacity:0.3;cursor:not-allowed;"':''} onclick="addToCart('${p.id}')">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('search-input').oninput = (e)=>{ searchTerm = e.target.value; renderProducts(); };
+}
+
+/* product modal */
+let modalProductId = null;
+function openProductModal(id){
+  const p = DATA.products.find(x=>x.id===id);
+  if(!p) return;
+  modalProductId = id;
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-cat').textContent = p.category;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-price').textContent = 'Rs. ' + p.price.toLocaleString();
+  document.getElementById('modal-desc').textContent = p.desc || '';
+  const stockEl = document.getElementById('modal-stock');
+  if(p.stock===0){ stockEl.textContent='Stock නෑ'; stockEl.className='stock-note out'; }
+  else if(p.stock<5){ stockEl.textContent=`Stock ${p.stock} විතරයි ඉතුරු`; stockEl.className='stock-note low'; }
+  else { stockEl.textContent=`Stock තියෙනවා (${p.stock})`; stockEl.className='stock-note ok'; }
+  const btn = document.getElementById('modal-add-btn');
+  btn.disabled = p.stock===0;
+  btn.style.opacity = p.stock===0?'0.4':'1';
+  btn.onclick = ()=>{ addToCart(id); closeProductModal(); };
+  document.getElementById('product-modal').classList.add('open');
+}
+function closeProductModal(){ document.getElementById('product-modal').classList.remove('open'); }
+
+/* ============================================================
+   CART
+   ============================================================ */
+function addToCart(id){
+  const p = DATA.products.find(x=>x.id===id);
+  if(!p || p.stock===0) return;
+  const existing = cart.find(c=>c.id===id);
+  if(existing){
+    if(existing.qty < p.stock) existing.qty++;
+  } else {
+    cart.push({id, qty:1});
+  }
+  renderCart();
+  showToast(p.name + ' cart එකට එකතු වුනා 🌸');
+}
+function changeQty(id, delta){
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  const p = DATA.products.find(x=>x.id===id);
+  item.qty += delta;
+  if(item.qty > (p?p.stock:99)) item.qty = p.stock;
+  if(item.qty<=0) cart = cart.filter(c=>c.id!==id);
+  renderCart();
+}
+function renderCart(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cart-count').textContent = count;
+  const wrap = document.getElementById('cart-items');
+  if(cart.length===0){
+    wrap.innerHTML = '<div class="empty-note">ඔබේ cart එක හිස්යි</div>';
+    document.getElementById('cart-total-block').style.display='none';
+    return;
+  }
+  let subtotal = 0;
+  wrap.innerHTML = cart.map(c=>{
+    const p = DATA.products.find(x=>x.id===c.id);
+    if(!p) return '';
+    subtotal += p.price * c.qty;
+    return `
+    <div class="cart-item">
+      <img src="${p.img}">
+      <div class="ci-info">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-cat">${p.category} · Rs. ${p.price.toLocaleString()}</div>
+        <div class="qty-ctrl">
+          <button onclick="changeQty('${p.id}',-1)">−</button>
+          <span>${c.qty}</span>
+          <button onclick="changeQty('${p.id}',1)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cart-total-block').style.display='block';
+  document.getElementById('cart-subtotal').textContent = 'Rs. ' + subtotal.toLocaleString();
+  document.getElementById('cart-grand').textContent = 'Rs. ' + subtotal.toLocaleString();
+}
+function openCart(){ document.getElementById('cart-overlay').classList.add('open'); }
+function closeCart(){ document.getElementById('cart-overlay').classList.remove('open'); }
+function checkout(){
+  showToast('Order එක සාර්ථකයි! අපි ඔබට ඉක්මනින් contact කරන්නම් 🎉');
+  cart = [];
+  renderCart();
+  closeCart();
+}
+
+/* toast */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+function showAdminLogin(){
+  document.getElementById('storefront').classList.add('hidden');
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('login-error').style.display='none';
+}
+
+function ensureTokenClient(){
+  if(tokenClient) return tokenClient;
+  if(!window.google || !google.accounts || !google.accounts.oauth2){
+    return null;
+  }
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: GOOGLE_CLIENT_ID,
+    scope: 'https://www.googleapis.com/auth/drive',
+    callback: (response) => {
+      document.getElementById('admin-loading').style.display='none';
+      if(response && response.access_token){
+        accessToken = response.access_token;
+        isAdminLoggedIn = true;
+        document.getElementById('admin-login').style.display='none';
+        enterAdminDashboard();
+      } else {
+        document.getElementById('login-error').style.display='block';
+      }
+    },
+    error_callback: () => {
+      document.getElementById('admin-loading').style.display='none';
+      document.getElementById('login-error').style.display='block';
+    }
+  });
+  return tokenClient;
+}
+
+function signInWithGoogle(){
+  document.getElementById('login-error').style.display='none';
+  const client = ensureTokenClient();
+  if(!client){
+    showToast('Google Sign-In load වෙමින් - තත්පර කිහිපයකින් ආයෙත් try කරන්න');
+    return;
+  }
+  document.getElementById('admin-loading').style.display='block';
+  client.requestAccessToken({prompt: 'consent'});
+}
+
+function exitAdmin(){
+  document.getElementById('admin-login').style.display='none';
+  document.getElementById('admin-view').classList.remove('open');
+  document.getElementById('storefront').classList.remove('hidden');
+  renderStorefront();
+}
+function enterAdminDashboard(){
+  document.getElementById('admin-view').classList.add('open');
+  populateAdminForms();
+  switchAdminTab('overview');
+}
+
+document.querySelectorAll('.admin-tab').forEach(btn=>{
+  btn.addEventListener('click', ()=> switchAdminTab(btn.dataset.tab));
+});
+function switchAdminTab(tab){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.querySelectorAll('.admin-panel-group').forEach(p=>{
+    p.style.display = p.dataset.panel===tab ? 'block' : 'none';
+  });
+  const titles = {overview:'Overview', settings:'Site Settings', hero:'Hero Banner', categories:'Categories', products:'Products'};
+  document.getElementById('admin-title').textContent = titles[tab];
+  if(tab==='overview') renderOverviewStats();
+}
+
+function renderOverviewStats(){
+  document.getElementById('stat-products').textContent = DATA.products.length;
+  document.getElementById('stat-cats').textContent = DATA.categories.length;
+  document.getElementById('stat-stock').textContent = DATA.products.reduce((s,p)=>s+p.stock,0);
+  document.getElementById('stat-lowstock').textContent = DATA.products.filter(p=>p.stock<5).length;
+}
+
+function populateAdminForms(){
+  // settings
+  document.getElementById('set-sitename').value = DATA.settings.siteName;
+  document.getElementById('set-topbar').value = DATA.settings.topbar;
+  document.getElementById('set-about').value = DATA.settings.about;
+  document.getElementById('set-color-primary').value = DATA.settings.colorPrimary;
+  document.getElementById('set-color-deep').value = DATA.settings.colorDeep;
+  document.getElementById('set-color-light').value = DATA.settings.colorLight;
+  document.getElementById('set-phone').value = DATA.settings.phone;
+  document.getElementById('set-email').value = DATA.settings.email;
+  document.getElementById('set-addr').value = DATA.settings.address;
+  document.getElementById('set-copy').value = DATA.settings.copyright;
+  updateColorLabels();
+
+  // hero
+  document.getElementById('hero-eyebrow-in').value = DATA.hero.eyebrow;
+  document.getElementById('hero-img-in').value = DATA.hero.img;
+  document.getElementById('hero-title-in').value = DATA.hero.title;
+  document.getElementById('hero-sub-in').value = DATA.hero.sub;
+
+  renderCategoryManageList();
+  renderProductCatSelect();
+  renderProductTable();
+}
+
+['set-color-primary','set-color-deep','set-color-light'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', updateColorLabels);
+});
+function updateColorLabels(){
+  document.getElementById('set-color-primary-val').textContent = document.getElementById('set-color-primary').value;
+  document.getElementById('set-color-deep-val').textContent = document.getElementById('set-color-deep').value;
+  document.getElementById('set-color-light-val').textContent = document.getElementById('set-color-light').value;
+}
+
+async function saveSettings(){
+  DATA.settings.siteName = document.getElementById('set-sitename').value || 'My Store';
+  DATA.settings.topbar = document.getElementById('set-topbar').value;
+  DATA.settings.about = document.getElementById('set-about').value;
+  DATA.settings.colorPrimary = document.getElementById('set-color-primary').value;
+  DATA.settings.colorDeep = document.getElementById('set-color-deep').value;
+  DATA.settings.colorLight = document.getElementById('set-color-light').value;
+  DATA.settings.phone = document.getElementById('set-phone').value;
+  DATA.settings.email = document.getElementById('set-email').value;
+  DATA.settings.address = document.getElementById('set-addr').value;
+  DATA.settings.copyright = document.getElementById('set-copy').value;
+  await persist();
+  applyTheme();
+  showToast('Settings save උනා ✓');
+}
+
+async function saveHero(){
+  DATA.hero.eyebrow = document.getElementById('hero-eyebrow-in').value;
+  DATA.hero.img = document.getElementById('hero-img-in').value;
+  DATA.hero.title = document.getElementById('hero-title-in').value;
+  DATA.hero.sub = document.getElementById('hero-sub-in').value;
+  await persist();
+  showToast('Hero banner save උනා ✓');
+}
+
+/* categories */
+function renderCategoryManageList(){
+  const wrap = document.getElementById('cat-manage-list');
+  if(DATA.categories.length===0){ wrap.innerHTML = '<p style="opacity:0.6;">Categories නෑ තාම.</p>'; return; }
+  wrap.innerHTML = DATA.categories.map(c=>`
+    <div class="cat-manage-item">
+      <img src="${c.img}">
+      <div class="grow"><strong>${c.name}</strong></div>
+      <button class="mini-btn danger" onclick="deleteCategory('${c.id}')">Delete</button>
+    </div>
+  `).join('');
+}
+async function addCategory(){
+  const name = document.getElementById('newcat-name').value.trim();
+  const img = document.getElementById('newcat-img').value.trim() || 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=80';
+  if(!name){ showToast('Category නමක් type කරන්න'); return; }
+  DATA.categories.push({id: uid('c'), name, img});
+  await persist();
+  document.getElementById('newcat-name').value='';
+  document.getElementById('newcat-img').value='';
+  renderCategoryManageList();
+  renderProductCatSelect();
+  showToast('Category එකතු උනා ✓');
+}
+async function deleteCategory(id){
+  const cat = DATA.categories.find(c=>c.id===id);
+  if(!cat) return;
+  if(!confirm(`"${cat.name}" category එක delete කරන්නද? මේ category එකේ products තියෙනවා නම් ඒවා "Uncategorized" වෙයි.`)) return;
+  DATA.categories = DATA.categories.filter(c=>c.id!==id);
+  DATA.products.forEach(p=>{ if(p.category===cat.name) p.category='Uncategorized'; });
+  await persist();
+  renderCategoryManageList();
+  renderProductCatSelect();
+  renderProductTable();
+  showToast('Category delete උනා');
+}
+
+/* products */
+function renderProductCatSelect(){
+  const sel = document.getElementById('prod-cat');
+  sel.innerHTML = DATA.categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+}
+function renderProductTable(){
+  document.getElementById('prod-total-count').textContent = DATA.products.length;
+  const body = document.getElementById('prod-table-body');
+  if(DATA.products.length===0){
+    body.innerHTML = '<tr><td colspan="6" style="text-align:center; opacity:0.6; padding:24px;">Products නෑ තාම.</td></tr>';
+    return;
+  }
+  body.innerHTML = DATA.products.map(p=>`
+    <tr>
+      <td><img src="${p.img}"></td>
+      <td>${p.name}</td>
+      <td>${p.category}</td>
+      <td>Rs. ${p.price.toLocaleString()}</td>
+      <td>${p.stock}</td>
+      <td>
+        <div class="row-actions">
+          <button class="mini-btn" onclick="editProduct('${p.id}')">Edit</button>
+          <button class="mini-btn danger" onclick="deleteProduct('${p.id}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+function editProduct(id){
+  const p = DATA.products.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('prod-edit-id').value = p.id;
+  document.getElementById('prod-name').value = p.name;
+  document.getElementById('prod-cat').value = p.category;
+  document.getElementById('prod-price').value = p.price;
+  document.getElementById('prod-stock').value = p.stock;
+  document.getElementById('prod-img').value = p.img;
+  document.getElementById('prod-desc').value = p.desc || '';
+  document.getElementById('product-form-title').textContent = '"' + p.name + '" Edit කරන්න';
+  document.getElementById('prod-save-btn').textContent = 'වෙනස්කම් Save කරන්න';
+  document.getElementById('prod-cancel-edit').style.display='inline-block';
+  document.querySelector('[data-panel="products"]').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function cancelProductEdit(){
+  document.getElementById('prod-edit-id').value='';
+  document.getElementById('prod-name').value='';
+  document.getElementById('prod-price').value='';
+  document.getElementById('prod-stock').value='';
+  document.getElementById('prod-img').value='';
+  document.getElementById('prod-desc').value='';
+  document.getElementById('product-form-title').textContent = 'අලුත් Product එකක් එකතු කරන්න';
+  document.getElementById('prod-save-btn').textContent = '+ Product එකතු කරන්න';
+  document.getElementById('prod-cancel-edit').style.display='none';
+}
+async function saveProduct(){
+  const editId = document.getElementById('prod-edit-id').value;
+  const name = document.getElementById('prod-name').value.trim();
+  const category = document.getElementById('prod-cat').value;
+  const price = parseFloat(document.getElementById('prod-price').value) || 0;
+  const stock = parseInt(document.getElementById('prod-stock').value) || 0;
+  const img = document.getElementById('prod-img').value.trim() || 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&q=80';
+  const desc = document.getElementById('prod-desc').value.trim();
+
+  if(!name){ showToast('Product නමක් type කරන්න'); return; }
+  if(DATA.categories.length===0){ showToast('මුලින්ම category එකක් හදන්න'); return; }
+
+  if(editId){
+    const p = DATA.products.find(x=>x.id===editId);
+    if(p){ Object.assign(p, {name, category, price, stock, img, desc}); }
+    showToast('Product update උනා ✓');
+  } else {
+    DATA.products.push({id: uid('p'), name, category, price, stock, img, desc});
+    showToast('Product එකතු උනා ✓');
+  }
+  await persist();
+  cancelProductEdit();
+  renderProductTable();
+  renderOverviewStats();
+}
+async function deleteProduct(id){
+  const p = DATA.products.find(x=>x.id===id);
+  if(!p) return;
+  if(!confirm(`"${p.name}" delete කරන්නද?`)) return;
+  DATA.products = DATA.products.filter(x=>x.id!==id);
+  await persist();
+  renderProductTable();
+  renderOverviewStats();
+  showToast('Product delete උනා');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(async function init(){
+  await loadData();
+  renderStorefront();
+})();
+</script>
+</body>
+</html>
